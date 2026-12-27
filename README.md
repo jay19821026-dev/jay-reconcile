@@ -22,6 +22,15 @@ business_date,store_id,terminal_id,order_id,transaction_id,type,original_order_i
 
 ## 說明與驗證
 
+### 行號與結果解讀
+
+- CSV 行號為紀錄結束的實體行號；欄位含換行時，不一定是起始行。
+- 營業日、門市、機台、幣別等必要鍵缺漏或格式無效會停止處理。transaction_id 缺漏是例外：不自動配對，銷售列 MISSING_TRANSACTION_ID、退款列 UNVERIFIED_ORIGINAL_ORDER；退款缺 original_order_id 亦列待人工確認。
+- 已配對紀錄 side=both：line 為門市行號、other_line 為結算行號；單邊漏列／多列只有該端行號。
+- 差異數代表異常項目數，同一交易可能有多項，並非不重複交易數。
+- 摘要金額以字串保留精度；多幣別淨額未分組，不可當作單一財務總額。任一差異或待確認即 passed=false。
+- UI 搜尋只篩選畫面，下載一律包含全部差異。
+
 - [解題邏輯](SOLUTION.md)
 - [Code review](CODE_REVIEW.md)
 - [EXE 驗收紀錄](EXE驗收.md)

@@ -14,4 +14,12 @@
 
 UI 與 CLI 共用同一 Python 核心。UI 搜尋僅影響畫面，下載仍包含全部差異。資料只送到本機服務。不同幣別不互配；摘要總額若含多幣別，不具財務加總意義。
 
-使用：解壓縮後雙擊 start.cmd；使用期間保持啟動視窗開啟。
+## 行號、缺鍵與摘要的解讀
+
+- 行號是「CSV 紀錄結束的實體行號」；欄位含換行時，不一定是紀錄起始行。
+- 營業日、門市、機台、幣別等必要鍵缺漏或格式無效，會停止處理。transaction_id 缺漏屬例外：不進入自動配對，銷售列 MISSING_TRANSACTION_ID、退款列 UNVERIFIED_ORIGINAL_ORDER。退款缺少 original_order_id 亦列 UNVERIFIED_ORIGINAL_ORDER 待人工確認。
+- 雙端行號只適用於已配對紀錄：side=both 時 line 為門市、other_line 為結算。單邊漏列／多列只提供該端行號，other_line 留空。
+- 差異數是「異常項目數」，同一筆交易可能有多項異常，並非不重複交易數。
+- 多幣別淨額不可作為單一財務總額解讀；目前摘要未依幣別分組，僅供參考。
+
+使用：EXE 版雙擊 JayReconcile.exe；原始碼版雙擊 start.cmd。使用期間保持啟動視窗開啟。
